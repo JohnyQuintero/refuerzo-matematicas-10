@@ -1,0 +1,1457 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan de refuerzo · Matemáticas 10°</title>
+  <meta name="description" content="Simulacro tipo Saber de Matemáticas para grado décimo con resultados y plan de refuerzo inmediato.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+  <style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1d2433;
+  --muted: #5b6475;
+  --line: #e2e6ef;
+  --primary: #1f4fd1;
+  --primary-dark: #163aa0;
+  --ok: #2b8a3e;
+  --bad: #c92a2a;
+  --warn: #e67700;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(20, 30, 60, .07);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+/* ---------- barra ---------- */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .7rem 1.2rem;
+  background: var(--primary); color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.marca { font-weight: 700; display: flex; align-items: center; gap: .4rem; }
+.reloj {
+  font-variant-numeric: tabular-nums; font-weight: 700;
+  background: rgba(255,255,255,.18); padding: .25rem .7rem; border-radius: 999px;
+}
+.reloj.alerta { background: var(--bad); animation: pulso 1s infinite; }
+@keyframes pulso { 50% { opacity: .65; } }
+
+main { max-width: 1100px; margin: 0 auto; padding: 1.2rem; }
+.pantalla[hidden], .tarjeta[hidden] { display: none !important; }
+
+.tarjeta {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.4rem; margin-bottom: 1.2rem;
+}
+h1 { margin: 0 0 .3rem; font-size: 1.8rem; }
+h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.sub { color: var(--muted); margin: 0 0 1rem; }
+.nota { color: var(--muted); font-size: .85rem; text-align: center; }
+
+/* ---------- botones ---------- */
+.btn {
+  appearance: none; border: 0; cursor: pointer;
+  background: var(--primary); color: #fff;
+  font: inherit; font-weight: 600;
+  padding: .65rem 1.1rem; border-radius: 10px;
+  transition: background .15s, transform .05s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.sec { background: #e8edfb; color: var(--primary); }
+.btn.sec:hover { background: #d7e0fa; }
+.btn.link { background: none; color: var(--muted); text-decoration: underline; }
+.btn.grande { width: 100%; padding: .9rem; font-size: 1.1rem; margin-top: .5rem; }
+.btn.marcar { background: #fff4e6; color: var(--warn); }
+.btn.marcar[aria-pressed="true"] { background: var(--warn); color: #fff; }
+.btn.finalizar { width: 100%; background: var(--ok); margin-top: .8rem; }
+.btn.finalizar:hover { background: #237032; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, .opcion:focus-visible, .mapa-grid button:focus-visible {
+  outline: 3px solid #91a7ff; outline-offset: 2px;
+}
+
+/* ---------- inicio ---------- */
+.hero { max-width: 720px; margin: 1rem auto; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+.chip { color: #fff; font-size: .8rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; }
+.form label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .8rem; }
+.form label[hidden] { display: none; }
+.form input, .form select {
+  display: block; width: 100%; margin-top: .3rem;
+  padding: .65rem .8rem; font: inherit;
+  border: 1.5px solid var(--line); border-radius: 10px; background: #fbfcff;
+}
+.form input:focus, .form select:focus { border-color: var(--primary); outline: none; }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.fila { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.fila-esp { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.fila-esp h2 { margin: 0; }
+.instrucciones { background: #f1f4fd; border-radius: 10px; padding: 1rem 1.2rem; margin: .6rem 0 1rem; }
+.instrucciones ul { margin: 0; padding-left: 1.2rem; }
+.instrucciones li { margin-bottom: .25rem; }
+.aviso-reanudar { background: #fff9db; border: 1px solid #ffe066; border-radius: 10px; padding: .8rem 1rem; margin-bottom: 1rem; }
+.aviso-reanudar p { margin: 0 0 .5rem; font-weight: 600; }
+
+/* ---------- prueba ---------- */
+.progreso { height: 8px; background: #dfe5f3; border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
+.progreso-barra { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.layout-prueba { display: grid; grid-template-columns: 1fr 300px; gap: 1.2rem; align-items: start; }
+.pregunta-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: .5rem; }
+.etiqueta-area { color: #fff; font-weight: 700; font-size: .85rem; padding: .25rem .75rem; border-radius: 999px; }
+.q-num { color: var(--muted); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.contexto {
+  background: #f7f8fc; border-left: 4px solid var(--primary);
+  border-radius: 8px; padding: .8rem 1.1rem; margin-bottom: 1rem;
+  max-height: 340px; overflow: auto; font-size: .95rem;
+}
+.contexto h4 { margin: 0 0 .4rem; }
+.contexto p { margin: .4rem 0; }
+.enunciado { font-size: 1.07rem; margin-bottom: 1rem; }
+.enunciado blockquote { margin: .6rem 0; padding: .6rem 1rem; background: #f7f8fc; border-radius: 8px; border-left: 4px solid #adb5bd; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.tabla { border-collapse: collapse; margin: .7rem 0; font-size: .95rem; }
+.tabla th, .tabla td { border: 1px solid var(--line); padding: .35rem .7rem; text-align: center; }
+.tabla th { background: #f1f4fd; }
+
+.opciones { display: grid; gap: .6rem; }
+.opcion {
+  display: flex; gap: .8rem; align-items: flex-start; text-align: left;
+  width: 100%; padding: .8rem 1rem; font: inherit; color: inherit;
+  background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.opcion:hover { border-color: #91a7ff; background: #f8faff; }
+.opcion.sel { border-color: var(--primary); background: #edf2ff; }
+.letra {
+  flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: #e9ecef; color: var(--text);
+}
+.opcion.sel .letra { background: var(--primary); color: #fff; }
+.nav-preg { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1.3rem; flex-wrap: wrap; }
+
+.mapa { position: sticky; top: 4.5rem; }
+.leyenda { display: flex; gap: 1rem; font-size: .8rem; color: var(--muted); margin-bottom: .7rem; }
+.leyenda span { display: flex; align-items: center; gap: .3rem; }
+.cuad { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.cuad.resp { background: var(--primary); }
+.cuad.marc { background: var(--warn); }
+.mapa-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; max-height: 50vh; overflow: auto; padding: 4px; }
+.mapa-grid button {
+  font: inherit; font-size: .82rem; font-weight: 600;
+  aspect-ratio: 1; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--line); background: #fff; color: var(--text);
+  border-top: 4px solid var(--c, var(--line));
+}
+.mapa-grid button.resp { background: var(--primary); color: #fff; border-color: var(--primary); border-top-color: var(--c); }
+.mapa-grid button.marc { background: var(--warn); color: #fff; border-color: var(--warn); border-top-color: var(--c); }
+.mapa-grid button.actual { outline: 3px solid #1d2433; outline-offset: 1px; }
+.contador { font-size: .9rem; color: var(--muted); text-align: center; margin: .8rem 0 0; }
+
+/* ---------- resultados ---------- */
+.res-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.res-cab .sub { margin: 0; }
+.meta { color: var(--muted); margin: 0; font-size: .92rem; }
+.global { text-align: center; }
+.global-num {
+  font-size: 3.2rem; font-weight: 800; color: var(--primary); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.global-num small { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+.global p { margin: .3rem 0 0; font-weight: 600; }
+
+.areas { display: grid; gap: 1rem; }
+.area-fila { display: grid; grid-template-columns: 230px 1fr 140px; gap: .8rem; align-items: center; }
+.area-nombre { font-weight: 700; }
+.area-nombre small { display: block; color: var(--muted); font-weight: 500; }
+.barra-fondo { height: 22px; background: #eef1f7; border-radius: 99px; position: relative; overflow: hidden; }
+.barra-valor { height: 100%; border-radius: 99px; transition: width .8s ease; width: 0; }
+.barra-num { position: absolute; right: .6rem; top: 0; line-height: 22px; font-size: .8rem; font-weight: 700; }
+.nivel { justify-self: end; font-weight: 700; font-size: .85rem; padding: .25rem .7rem; border-radius: 999px; text-align: center; }
+.nivel.n1 { background: #ffe3e3; color: #a51111; }
+.nivel.n2 { background: #fff3bf; color: #8a5a00; }
+.nivel.n3 { background: #d3f9d8; color: #1b6b2b; }
+.nivel.n4 { background: #d0ebff; color: #0b5394; }
+
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.dos-col .tarjeta { margin-bottom: 0; }
+.lista { margin: 0; padding-left: 1.2rem; }
+.lista li { margin-bottom: .5rem; }
+.lista .pct { color: var(--muted); font-size: .85rem; }
+
+.rec-area { border-left: 5px solid var(--c); padding: .3rem 0 .3rem 1rem; margin-bottom: 1.2rem; }
+.rec-area h3 { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.rec-area ul { margin: .3rem 0; padding-left: 1.2rem; }
+.rec-area .tip { background: #f7f8fc; border-radius: 8px; padding: .5rem .8rem; margin: .5rem 0 0; font-size: .93rem; }
+.prioridad { font-size: .72rem; background: var(--bad); color: #fff; padding: .1rem .5rem; border-radius: 99px; }
+.tema-rec { background: #fff8f3; border: 1px solid #ffd8bf; border-radius: 10px; padding: .8rem 1rem; margin: .8rem 0; }
+.tema-rec h4 { margin: 0 0 .3rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.tema-rec p { margin: .2rem 0 .4rem; font-size: .95rem; }
+.tema-rec ul { margin: .2rem 0 0; padding-left: 1.2rem; font-size: .93rem; }
+.subtitulo-rec { margin: 1.2rem 0 .2rem; font-size: 1rem; }
+
+.rev-item { border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-top: .8rem; }
+.rev-item.ok { border-left: 5px solid var(--ok); }
+.rev-item.mal { border-left: 5px solid var(--bad); }
+.rev-item .rev-cab { font-size: .82rem; color: var(--muted); font-weight: 600; margin-bottom: .3rem; }
+.rev-item .rev-enun { margin-bottom: .4rem; }
+.rev-item .rev-enun blockquote { margin: .4rem 0; padding: .4rem .8rem; background: #f7f8fc; border-radius: 6px; }
+.rev-item .rev-enun .tabla { font-size: .85rem; }
+.rev-item p { margin: .2rem 0; font-size: .93rem; }
+.rev-item .exp { background: #f7f8fc; padding: .4rem .7rem; border-radius: 6px; margin-top: .4rem; }
+.txt-ok { color: var(--ok); font-weight: 600; }
+.txt-mal { color: var(--bad); font-weight: 600; }
+
+.acciones { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; margin: 1.5rem 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .layout-prueba { grid-template-columns: 1fr; }
+  .mapa { position: static; }
+  .mapa-grid { grid-template-columns: repeat(10, 1fr); max-height: none; }
+  .dos-col { grid-template-columns: 1fr; }
+  .area-fila { grid-template-columns: 1fr auto; }
+  .area-fila .barra-fondo { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  main { padding: .7rem; }
+  .tarjeta { padding: 1rem; }
+  .fila2 { grid-template-columns: 1fr; }
+  .mapa-grid { grid-template-columns: repeat(6, 1fr); }
+  .nav-preg .btn { flex: 1; }
+  #titulo-app { font-size: .9rem; }
+  h1 { font-size: 1.5rem; }
+}
+
+/* ---------- impresión ---------- */
+@media print {
+  body { background: #fff; }
+  .barra, .no-print, #r-envio { display: none !important; }
+  .tarjeta { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  #r-revision { display: block !important; }
+  .rev-item { break-inside: avoid; }
+  .barra-valor, .nivel, .chip, .prioridad { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><span class="logo">📐</span> <span id="titulo-app">Plan de refuerzo · Matemáticas 10°</span></div>
+    <div class="reloj" id="reloj" hidden aria-live="off">⏱ <span id="reloj-txt">00:00</span></div>
+  </header>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section class="pantalla" id="p-inicio">
+      <div class="tarjeta hero">
+        <h1 id="h-titulo">Plan de refuerzo</h1>
+        <p class="sub" id="h-sub">Grado décimo</p>
+
+        <div class="chips" id="chips-areas"></div>
+
+        <div class="aviso-reanudar" id="reanudar" hidden>
+          <p>Tienes un intento guardado en este dispositivo.</p>
+          <div class="fila">
+            <button class="btn" id="btn-reanudar" type="button">Continuar intento</button>
+            <button class="btn sec" id="btn-ver-res" type="button" hidden>Ver últimos resultados</button>
+            <button class="btn link" id="btn-descartar" type="button">Empezar de nuevo</button>
+          </div>
+        </div>
+
+        <form id="form-datos" class="form" autocomplete="on">
+          <label>Nombre completo *
+            <input name="nombre" required maxlength="80" placeholder="Ej: María Fernanda López">
+          </label>
+          <div class="fila2">
+            <label>Documento (opcional)
+              <input name="documento" maxlength="20" inputmode="numeric">
+            </label>
+            <label>Curso / grupo *
+              <input name="grupo" required maxlength="20" placeholder="Ej: 10-2">
+            </label>
+          </div>
+          <label>Institución educativa
+            <input name="institucion" maxlength="100">
+          </label>
+          <label id="lbl-tema" hidden>¿Qué quieres practicar?
+            <select name="tema" id="sel-tema"></select>
+          </label>
+
+          <div class="instrucciones">
+            <h3>Instrucciones</h3>
+            <ul>
+              <li>La prueba tiene <strong id="ins-n">60</strong> preguntas de selección múltiple con única respuesta.</li>
+              <li>Dispones de <strong id="ins-t">120</strong> minutos. Al terminar el tiempo, la prueba se entrega automáticamente.</li>
+              <li>Puedes avanzar, retroceder y <strong>marcar</strong> preguntas para revisarlas después.</li>
+              <li>Tu avance se guarda en este dispositivo si se cierra la página.</li>
+              <li>Al finalizar verás tu puntaje, tu desempeño por tema y un plan de refuerzo personalizado.</li>
+            </ul>
+          </div>
+          <button class="btn grande" type="submit">Comenzar prueba →</button>
+        </form>
+      </div>
+      <p class="nota">Simulacro con fines formativos. Los puntajes son aproximados y no corresponden a resultados oficiales.</p>
+    </section>
+
+    <!-- ============ CUESTIONARIO ============ -->
+    <section class="pantalla" id="p-prueba" hidden>
+      <div class="progreso"><div class="progreso-barra" id="progreso-barra"></div></div>
+      <div class="layout-prueba">
+        <article class="tarjeta pregunta">
+          <div class="pregunta-cab">
+            <span class="etiqueta-area" id="q-area">Tema</span>
+            <span class="q-num" id="q-num">Pregunta 1 de 60</span>
+          </div>
+          <div class="contexto" id="q-contexto" hidden></div>
+          <div class="enunciado" id="q-enunciado"></div>
+          <div class="opciones" id="q-opciones" role="radiogroup" aria-labelledby="q-enunciado"></div>
+
+          <div class="nav-preg">
+            <button class="btn sec" id="btn-ant" type="button">← Anterior</button>
+            <button class="btn marcar" id="btn-marcar" type="button" aria-pressed="false">⚑ Marcar</button>
+            <button class="btn" id="btn-sig" type="button">Siguiente →</button>
+          </div>
+        </article>
+
+        <aside class="tarjeta mapa">
+          <h3>Mapa de preguntas</h3>
+          <div class="leyenda">
+            <span><i class="cuad resp"></i>Respondida</span>
+            <span><i class="cuad marc"></i>Marcada</span>
+          </div>
+          <div class="mapa-grid" id="mapa"></div>
+          <p class="contador" id="contador">0 de 60 respondidas</p>
+          <button class="btn finalizar" id="btn-finalizar" type="button">Finalizar prueba</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ RESULTADOS ============ -->
+    <section class="pantalla" id="p-resultados" hidden>
+      <div class="tarjeta res-cab">
+        <div>
+          <p class="sub">Resultados de</p>
+          <h1 id="r-nombre">Estudiante</h1>
+          <p class="meta" id="r-meta"></p>
+        </div>
+        <div class="global">
+          <div class="global-num"><span id="r-global">0</span><small id="r-global-max">/100</small></div>
+          <p id="r-global-txt"></p>
+        </div>
+      </div>
+
+      <div class="tarjeta" id="r-areas-wrap">
+        <h2>Puntaje por área</h2>
+        <div id="r-areas" class="areas"></div>
+      </div>
+
+      <div class="tarjeta" id="r-temas-wrap">
+        <h2>📊 Desempeño por tema</h2>
+        <div id="r-temas" class="areas"></div>
+      </div>
+
+      <div class="dos-col">
+        <div class="tarjeta">
+          <h2>💪 Fortalezas</h2>
+          <ul id="r-fortalezas" class="lista"></ul>
+        </div>
+        <div class="tarjeta">
+          <h2>🎯 Por mejorar</h2>
+          <ul id="r-debilidades" class="lista"></ul>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>📚 Plan de refuerzo recomendado</h2>
+        <div id="r-recs"></div>
+      </div>
+
+      <div class="tarjeta" id="r-revision-wrap">
+        <div class="fila-esp">
+          <h2>🔎 Revisión de respuestas</h2>
+          <button class="btn sec no-print" id="btn-toggle-rev" type="button">Mostrar</button>
+        </div>
+        <div id="r-revision" hidden></div>
+      </div>
+
+      <div class="acciones no-print">
+        <button class="btn" id="btn-imprimir" type="button">🖨 Imprimir / Guardar PDF</button>
+        <button class="btn sec" id="btn-nuevo" type="button">Nuevo intento</button>
+      </div>
+      <p class="nota" id="r-envio"></p>
+      <p class="nota">Simulacro con fines formativos. Los puntajes son aproximados y no corresponden a resultados oficiales.</p>
+    </section>
+  </main>
+
+  <script>
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   Edite estos valores según su institución.
+   ========================================================= */
+const CONFIG = {
+  TITULO: "Plan de refuerzo · Matemáticas 10°",
+  SUBTITULO: "Simulacro tipo Saber de Matemáticas para grado décimo",
+  INSTITUCION_POR_DEFECTO: "",        // Ej: "I.E. San Juan Bosco"
+  MINUTOS_POR_PREGUNTA: 2,            // 60 preguntas × 2 min = 120 minutos
+  PERMITIR_ELEGIR_TEMA: true,         // El estudiante puede practicar un solo tema
+  MEZCLAR_OPCIONES: true,             // Mantener en true: cambia el orden de las opciones A-D
+  MOSTRAR_REVISION: true,             // Muestra respuestas correctas y explicaciones al final
+
+  // OPCIONAL: pegue aquí la URL de su Google Apps Script (ver README.md)
+  // para que cada resultado llegue automáticamente a una hoja de Google Sheets.
+  URL_GOOGLE_SHEETS: ""
+};
+
+</script>
+  <script>
+/* =========================================================
+   BANCO DE PREGUNTAS · MATEMÁTICAS GRADO 10° (PLAN DE REFUERZO)
+   - Para agregar una pregunta, copie un bloque { ... } dentro de PREGUNTAS.
+   - "correcta" es la posición (0 = primera opción) en el arreglo "opciones"
+     tal como está escrito aquí. El orden se mezcla al mostrarse
+     (deje CONFIG.MEZCLAR_OPCIONES en true).
+   - "tema" debe existir en TEMAS y "competencia" en AREAS.matematicas.competencias.
+   ========================================================= */
+
+const AREAS = {
+  matematicas: {
+    nombre: "Matemáticas", corto: "MAT", peso: 1, color: "#e8590c",
+    cortes: [35, 50, 70],               // límites de los niveles 1|2|3|4 (puntaje de 0 a 100)
+    niveles: ["Nivel 1", "Nivel 2", "Nivel 3", "Nivel 4"],
+    competencias: {
+      interpretacion: { nombre: "Interpretación y representación",
+                        consejo: "Antes de calcular, identifique qué representa cada dato, eje, columna o símbolo. Practique pasar información de una tabla a una gráfica y viceversa." },
+      formulacion:    { nombre: "Formulación y ejecución",
+                        consejo: "Escriba los datos, plantee la expresión o ecuación y resuelva paso a paso. Al final, reemplace el resultado en el problema para verificarlo." },
+      argumentacion:  { nombre: "Argumentación",
+                        consejo: "Cuando evalúe una afirmación o un procedimiento, revise cada paso y justifíquelo con una propiedad, fórmula o teorema. Busque un contraejemplo si sospecha un error." }
+    }
+  }
+};
+
+/* Temas del plan de refuerzo: nombre, consejo y ejercicios sugeridos */
+const TEMAS = {
+  aritmetica: {
+    nombre: "Números, porcentajes y proporciones",
+    consejo: "Repase el cálculo de porcentajes (aumentos, descuentos, descuentos sucesivos), la regla de tres directa e inversa, las escalas y la notación científica.",
+    practica: ["Calcule el precio final de 5 productos con descuentos e IVA distintos.", "Resuelva 5 problemas de regla de tres directa y 5 de inversa, identificando primero el tipo de proporcionalidad.", "Convierta 10 números entre notación decimal y notación científica."]
+  },
+  algebra: {
+    nombre: "Expresiones algebraicas y ecuaciones",
+    consejo: "Practique productos notables, factorización de trinomios, ecuaciones lineales y cuadráticas, sistemas 2×2 e inecuaciones. Cuide la ley de signos y la propiedad distributiva.",
+    practica: ["Traduzca 10 enunciados verbales a ecuaciones antes de resolverlas.", "Factorice 10 trinomios de la forma x² + bx + c.", "Resuelva 5 sistemas 2×2 por sustitución y compruebe la solución en ambas ecuaciones."]
+  },
+  funciones: {
+    nombre: "Funciones lineales y cuadráticas",
+    consejo: "Repase cómo evaluar funciones, interpretar la pendiente y el intercepto en contextos reales, y hallar el vértice y los ceros de una parábola.",
+    practica: ["Evalúe 5 funciones en distintos valores de x y grafíquelas con una tabla.", "Para 5 parábolas, halle vértice (x = −b/2a), ceros y hacia dónde abren.", "Plantee 3 situaciones de la vida diaria (tarifas, planes de celular) como funciones lineales."]
+  },
+  geometria: {
+    nombre: "Geometría y medición",
+    consejo: "Repase áreas y volúmenes de figuras básicas, el teorema de Pitágoras, la semejanza de triángulos (Tales) y las relaciones entre ángulos.",
+    practica: ["Elabore un formulario con áreas y volúmenes y resuelva 2 ejercicios de cada figura.", "Resuelva 5 problemas de Pitágoras en contextos (escaleras, cables, diagonales).", "Mida la sombra de un objeto y la suya para calcular alturas por semejanza."]
+  },
+  trigonometria: {
+    nombre: "Trigonometría",
+    consejo: "Domine las razones trigonométricas (SOH-CAH-TOA), los ángulos notables (30°, 45°, 60°), la conversión grados ↔ radianes, la identidad sen²θ + cos²θ = 1 y las leyes del seno y del coseno.",
+    practica: ["Construya la tabla de seno, coseno y tangente de 30°, 45° y 60° y memorícela.", "Resuelva 5 problemas de ángulos de elevación y depresión dibujando siempre el triángulo.", "Resuelva 3 triángulos no rectángulos con ley del seno y 3 con ley del coseno."]
+  },
+  analitica: {
+    nombre: "Geometría analítica",
+    consejo: "Repase las fórmulas de distancia, punto medio y pendiente, la ecuación de la recta (y = mx + b), las condiciones de paralelismo y perpendicularidad y la ecuación de la circunferencia.",
+    practica: ["Ubique 5 pares de puntos en el plano y calcule distancia, punto medio y pendiente.", "Escriba la ecuación de 5 rectas dadas por dos puntos y verifique graficando.", "Identifique centro y radio de 5 circunferencias y dibújelas."]
+  },
+  estadistica: {
+    nombre: "Estadística y probabilidad",
+    consejo: "Repase media, mediana y moda (y cuándo usar cada una), la lectura de gráficos, el principio de multiplicación, las permutaciones y la probabilidad clásica de eventos.",
+    practica: ["Recolecte datos de su curso (estatura, hermanos) y calcule media, mediana y moda.", "Resuelva 5 problemas de conteo usando diagramas de árbol.", "Calcule probabilidades con dados, monedas y balotas, escribiendo el espacio muestral."]
+  }
+};
+
+const CONTEXTOS = {};
+
+const PREGUNTAS = [
+  /* ======== NÚMEROS, PORCENTAJES Y PROPORCIONES (8) ======== */
+  { area: "matematicas", tema: "aritmetica", competencia: "formulacion",
+    enunciado: "El precio de un par de tenis es $250.000 y aumenta un 12 %. ¿Cuál es el nuevo precio?",
+    opciones: ["$280.000", "$262.000", "$300.000", "$220.000"], correcta: 0,
+    explicacion: "12 % de 250.000 = 30.000. Nuevo precio = 250.000 + 30.000 = 280.000 (o 250.000 × 1,12)." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "argumentacion",
+    enunciado: "Una tienda aplica un descuento del 20 % y, sobre el nuevo precio, otro descuento del 10 %. Un estudiante afirma que en total se descuenta el 30 %. Su afirmación es:",
+    opciones: [
+      "incorrecta, porque el descuento total equivale al 28 %.",
+      "correcta, porque 20 % + 10 % = 30 %.",
+      "incorrecta, porque el descuento total equivale al 32 %.",
+      "incorrecta, porque el descuento total equivale al 2 %."
+    ], correcta: 0,
+    explicacion: "Se paga 0,80 × 0,90 = 0,72 del precio, es decir, el 72 %. El descuento total es 100 % − 72 % = 28 %." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "formulacion",
+    enunciado: "Para preparar 12 galletas se necesitan 3 tazas de harina. ¿Cuántas tazas se necesitan para 30 galletas?",
+    opciones: ["7,5 tazas", "10 tazas", "6 tazas", "9 tazas"], correcta: 0,
+    explicacion: "Proporcionalidad directa: 3/12 = x/30 → x = (3 × 30) / 12 = 7,5." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "formulacion",
+    enunciado: "6 obreros construyen un muro en 10 días. Trabajando al mismo ritmo, ¿en cuántos días lo construirían 15 obreros?",
+    opciones: ["4 días", "25 días", "5 días", "6 días"], correcta: 0,
+    explicacion: "Proporcionalidad inversa: más obreros, menos días. 6 × 10 = 15 × x → x = 60/15 = 4." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "interpretacion",
+    enunciado: "Un mapa tiene escala 1:50.000. Si dos pueblos están a 4 cm en el mapa, ¿cuál es la distancia real entre ellos?",
+    opciones: ["2 km", "20 km", "200 m", "12,5 km"], correcta: 0,
+    explicacion: "4 cm × 50.000 = 200.000 cm = 2.000 m = 2 km." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "interpretacion",
+    enunciado: "El diámetro de una célula es 0,00045 metros. ¿Cuál es este número en notación científica?",
+    opciones: ["4,5 × 10⁻⁴", "4,5 × 10⁴", "4,5 × 10⁻⁵", "45 × 10⁻⁴"], correcta: 0,
+    explicacion: "Se corre la coma 4 lugares a la derecha para obtener 4,5; por eso el exponente es −4. (45 × 10⁻⁴ = 0,0045, que no es igual)." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "argumentacion",
+    enunciado: "Juan afirma que 3/5 es mayor que 5/8 «porque 5 es menor que 8, entonces los pedazos son más grandes». Su afirmación es:",
+    opciones: [
+      "incorrecta, porque 3/5 = 0,6 y 5/8 = 0,625, así que 5/8 es mayor.",
+      "correcta, porque a menor denominador, mayor es la fracción.",
+      "correcta, porque 3/5 = 0,8 y 5/8 = 0,6.",
+      "incorrecta, porque las dos fracciones son iguales."
+    ], correcta: 0,
+    explicacion: "Para comparar fracciones con distinto numerador y denominador, se convierten a decimal o a común denominador: 24/40 < 25/40." },
+
+  { area: "matematicas", tema: "aritmetica", competencia: "formulacion",
+    enunciado: "Se presta $2.000.000 con un interés simple del 3 % mensual durante 6 meses. ¿Cuánto se paga solo de intereses?",
+    opciones: ["$360.000", "$60.000", "$2.360.000", "$600.000"], correcta: 0,
+    explicacion: "Interés mensual = 3 % de 2.000.000 = 60.000. En 6 meses: 60.000 × 6 = 360.000." },
+
+  /* ======== EXPRESIONES ALGEBRAICAS Y ECUACIONES (8) ======== */
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "¿Cuál es la solución de la ecuación 3x − 7 = 2x + 5?",
+    opciones: ["x = 12", "x = −2", "x = 2", "x = −12"], correcta: 0,
+    explicacion: "3x − 2x = 5 + 7 → x = 12. Verificación: 3(12) − 7 = 29 y 2(12) + 5 = 29." },
+
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "¿Cuál es el resultado de desarrollar (x + 3)²?",
+    opciones: ["x² + 6x + 9", "x² + 9", "x² + 3x + 9", "x² + 6x + 6"], correcta: 0,
+    explicacion: "Cuadrado de un binomio: (a + b)² = a² + 2ab + b² → x² + 2·x·3 + 9 = x² + 6x + 9." },
+
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "¿Cuál es la factorización de x² − 5x + 6?",
+    opciones: ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x + 1)(x − 6)"], correcta: 0,
+    explicacion: "Se buscan dos números que multiplicados den 6 y sumados den −5: −2 y −3." },
+
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "En un cine, 3 boletas de adulto y 2 de niño cuestan $46.000. Una boleta de adulto y una de niño cuestan juntas $18.000. ¿Cuánto cuesta la boleta de niño?",
+    opciones: ["$8.000", "$10.000", "$9.000", "$6.000"], correcta: 0,
+    explicacion: "a + n = 18.000 → a = 18.000 − n. Entonces 3(18.000 − n) + 2n = 46.000 → 54.000 − n = 46.000 → n = 8.000 (y a = 10.000)." },
+
+  { area: "matematicas", tema: "algebra", competencia: "interpretacion",
+    enunciado: "«Si al doble de un número se le restan 5, se obtiene 17». ¿Qué ecuación representa esta situación?",
+    opciones: ["2x − 5 = 17", "2(x − 5) = 17", "x² − 5 = 17", "2x + 5 = 17"], correcta: 0,
+    explicacion: "El doble del número es 2x; restarle 5 da 2x − 5; eso es igual a 17." },
+
+  { area: "matematicas", tema: "algebra", competencia: "argumentacion",
+    enunciado: "Un estudiante resolvió así: <blockquote>2(x + 4) = 18<br>2x + 4 = 18<br>2x = 14<br>x = 7</blockquote>¿Cuál fue su error?",
+    opciones: [
+      "No multiplicó el 2 por el 4; debía quedar 2x + 8 = 18, y x = 5.",
+      "Debía restar 2 en ambos lados en lugar de multiplicar.",
+      "Al final debía multiplicar por 2, y x = 28.",
+      "No cometió ningún error; x = 7 es correcto."
+    ], correcta: 0,
+    explicacion: "Propiedad distributiva: 2(x + 4) = 2x + 8. Luego 2x = 10 y x = 5. Verificación: 2(5 + 4) = 18 ✔." },
+
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "¿Cuál es la solución de la inecuación 2x + 3 < 11?",
+    opciones: ["x < 4", "x > 4", "x < 7", "x > 7"], correcta: 0,
+    explicacion: "2x < 11 − 3 → 2x < 8 → x < 4. Al dividir por un número positivo, el sentido de la desigualdad no cambia." },
+
+  { area: "matematicas", tema: "algebra", competencia: "formulacion",
+    enunciado: "¿Cuáles son las soluciones de la ecuación x² − 9 = 0?",
+    opciones: ["x = 3 y x = −3", "Solo x = 3", "x = 9 y x = −9", "x = 4,5"], correcta: 0,
+    explicacion: "x² = 9 → x = ±√9 = ±3. Tanto 3² como (−3)² son iguales a 9." },
+
+  /* ======== FUNCIONES LINEALES Y CUADRÁTICAS (8) ======== */
+  { area: "matematicas", tema: "funciones", competencia: "interpretacion",
+    enunciado: "Si f(x) = 2x² − 3x + 1, ¿cuál es el valor de f(2)?",
+    opciones: ["3", "1", "5", "15"], correcta: 0,
+    explicacion: "f(2) = 2(2)² − 3(2) + 1 = 8 − 6 + 1 = 3." },
+
+  { area: "matematicas", tema: "funciones", competencia: "interpretacion",
+    enunciado: "Una función lineal cumple f(1) = 2 y f(3) = 8. ¿Cuál es su razón de cambio (pendiente)?",
+    opciones: ["3", "6", "2", "1/3"], correcta: 0,
+    explicacion: "m = (8 − 2) / (3 − 1) = 6/2 = 3. Por cada unidad que aumenta x, f aumenta 3." },
+
+  { area: "matematicas", tema: "funciones", competencia: "interpretacion",
+    enunciado: "El costo mensual de un plan de celular es C(m) = 20.000 + 150m, donde m es el número de minutos adicionales. ¿Qué representa el número 150?",
+    opciones: [
+      "El costo de cada minuto adicional.",
+      "El costo fijo mensual del plan.",
+      "El número de minutos incluidos en el plan.",
+      "El costo total al hablar 150 minutos."
+    ], correcta: 0,
+    explicacion: "150 es la pendiente: lo que aumenta el costo por cada minuto adicional. El 20.000 es el cargo fijo." },
+
+  { area: "matematicas", tema: "funciones", competencia: "formulacion",
+    enunciado: "¿Cuál es el vértice de la parábola y = x² − 4x + 1?",
+    opciones: ["(2, −3)", "(−2, 13)", "(4, 1)", "(2, −5)"], correcta: 0,
+    explicacion: "x = −b/(2a) = 4/2 = 2. y = 2² − 4(2) + 1 = 4 − 8 + 1 = −3. Vértice (2, −3)." },
+
+  { area: "matematicas", tema: "funciones", competencia: "interpretacion",
+    enunciado: "¿Qué se puede afirmar de la gráfica de f(x) = −2x² + 5?",
+    opciones: [
+      "Es una parábola que abre hacia abajo y su valor máximo es 5.",
+      "Es una parábola que abre hacia arriba y su valor mínimo es 5.",
+      "Es una recta con pendiente −2 que corta el eje y en 5.",
+      "Es una parábola que abre hacia abajo y su valor máximo es −2."
+    ], correcta: 0,
+    explicacion: "Como a = −2 < 0, abre hacia abajo. El vértice está en (0, 5), así que el máximo es 5." },
+
+  { area: "matematicas", tema: "funciones", competencia: "argumentacion",
+    enunciado: "¿Cuál de las siguientes relaciones <strong>NO</strong> representa una función de x en y?",
+    opciones: [
+      "x: 1, 2, 2, 3 → y: 4, 5, 6, 7",
+      "x: 1, 2, 3, 4 → y: 5, 5, 5, 5",
+      "x: 1, 2, 3, 4 → y: 2, 4, 6, 8",
+      "x: −1, 0, 1, 2 → y: 1, 0, 1, 4"
+    ], correcta: 0,
+    explicacion: "En una función, cada valor de x tiene un único valor de y. En la primera, x = 2 tiene dos imágenes (5 y 6). Que varios x tengan el mismo y sí está permitido." },
+
+  { area: "matematicas", tema: "funciones", competencia: "formulacion",
+    enunciado: "Se lanza un balón hacia arriba y su altura (en metros) a los t segundos es h(t) = −5t² + 20t. ¿Cuántos segundos después del lanzamiento cae al suelo?",
+    opciones: ["4 s", "2 s", "20 s", "5 s"], correcta: 0,
+    explicacion: "Cae cuando h = 0: −5t² + 20t = 0 → −5t(t − 4) = 0 → t = 0 (lanzamiento) o t = 4 s." },
+
+  { area: "matematicas", tema: "funciones", competencia: "interpretacion",
+    enunciado: "¿En qué puntos la gráfica de f(x) = (x − 1)(x + 5) corta el eje x?",
+    opciones: ["x = 1 y x = −5", "x = −1 y x = 5", "x = 1 y x = 5", "x = −5 solamente"], correcta: 0,
+    explicacion: "f(x) = 0 cuando x − 1 = 0 o x + 5 = 0, es decir, x = 1 o x = −5." },
+
+  /* ======== GEOMETRÍA Y MEDICIÓN (8) ======== */
+  { area: "matematicas", tema: "geometria", competencia: "formulacion",
+    enunciado: "¿Cuál es el área de un círculo de radio 5 cm? (Use π ≈ 3,14)",
+    opciones: ["78,5 cm²", "31,4 cm²", "15,7 cm²", "157 cm²"], correcta: 0,
+    explicacion: "A = πr² = 3,14 × 25 = 78,5 cm². (31,4 cm es el perímetro, 2πr)." },
+
+  { area: "matematicas", tema: "geometria", competencia: "formulacion",
+    enunciado: "Un tanque cilíndrico tiene radio 2 m y altura 5 m. ¿Cuál es su volumen? (Use π ≈ 3,14)",
+    opciones: ["62,8 m³", "31,4 m³", "20 m³", "125,6 m³"], correcta: 0,
+    explicacion: "V = πr²h = 3,14 × 4 × 5 = 62,8 m³." },
+
+  { area: "matematicas", tema: "geometria", competencia: "formulacion",
+    enunciado: "Un poste de 8 m se sostiene con un cable que va desde su punta hasta un punto del suelo ubicado a 6 m de la base. ¿Cuánto mide el cable?",
+    opciones: ["10 m", "14 m", "√28 m", "48 m"], correcta: 0,
+    explicacion: "Teorema de Pitágoras: c = √(8² + 6²) = √(64 + 36) = √100 = 10 m." },
+
+  { area: "matematicas", tema: "geometria", competencia: "interpretacion",
+    enunciado: "¿Cuánto suman los ángulos internos de un hexágono?",
+    opciones: ["720°", "360°", "540°", "1.080°"], correcta: 0,
+    explicacion: "Suma = (n − 2) × 180° = (6 − 2) × 180° = 720°." },
+
+  { area: "matematicas", tema: "geometria", competencia: "formulacion",
+    enunciado: "A cierta hora, un poste proyecta una sombra de 6 m y una persona de 1,6 m de estatura proyecta una sombra de 1,2 m. ¿Cuál es la altura del poste?",
+    opciones: ["8 m", "4,5 m", "7,2 m", "9,6 m"], correcta: 0,
+    explicacion: "Triángulos semejantes: h/6 = 1,6/1,2 → h = 6 × 1,6 / 1,2 = 8 m." },
+
+  { area: "matematicas", tema: "geometria", competencia: "argumentacion",
+    enunciado: "Una estudiante afirma que si se duplica el lado de un cuadrado, su área también se duplica. Su afirmación es:",
+    opciones: [
+      "incorrecta, porque el área se multiplica por 4.",
+      "correcta, porque el área es proporcional al lado.",
+      "incorrecta, porque el área se multiplica por 8.",
+      "correcta, solo si el lado es mayor que 1."
+    ], correcta: 0,
+    explicacion: "Si el lado es L, el área es L². Con lado 2L, el área es (2L)² = 4L²: cuatro veces mayor." },
+
+  { area: "matematicas", tema: "geometria", competencia: "formulacion",
+    enunciado: "¿Cuál es el área de un triángulo con base 10 cm y altura 7 cm?",
+    opciones: ["35 cm²", "70 cm²", "17 cm²", "34 cm²"], correcta: 0,
+    explicacion: "A = (base × altura) / 2 = (10 × 7) / 2 = 35 cm²." },
+
+  { area: "matematicas", tema: "geometria", competencia: "interpretacion",
+    enunciado: "Dos ángulos son suplementarios y uno de ellos mide 65°. ¿Cuánto mide el otro?",
+    opciones: ["115°", "25°", "65°", "295°"], correcta: 0,
+    explicacion: "Los ángulos suplementarios suman 180°: 180° − 65° = 115°. (25° sería el complemento, que suma 90°)." },
+
+  /* ======== TRIGONOMETRÍA (12) ======== */
+  { area: "matematicas", tema: "trigonometria", competencia: "interpretacion",
+    enunciado: "En un triángulo rectángulo, el cateto opuesto al ángulo θ mide 3, el cateto adyacente mide 4 y la hipotenusa mide 5. ¿Cuál es el valor de sen θ?",
+    opciones: ["3/5", "4/5", "3/4", "5/3"], correcta: 0,
+    explicacion: "sen θ = cateto opuesto / hipotenusa = 3/5. (4/5 es cos θ y 3/4 es tan θ)." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "¿A cuántos radianes equivalen 60°?",
+    opciones: ["π/3", "π/6", "2π/3", "60π"], correcta: 0,
+    explicacion: "60° × (π / 180°) = π/3." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "¿A cuántos grados equivale un ángulo de 3π/4 radianes?",
+    opciones: ["135°", "270°", "45°", "120°"], correcta: 0,
+    explicacion: "(3π/4) × (180°/π) = 3 × 45° = 135°." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "Desde un punto ubicado a 20 m de la base de un edificio, se observa la parte más alta con un ángulo de elevación de 45°. ¿Cuál es la altura del edificio?",
+    opciones: ["20 m", "10 m", "20√2 m", "40 m"], correcta: 0,
+    explicacion: "tan 45° = h / 20 y tan 45° = 1, entonces h = 20 m." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "Una escalera de 6 m está apoyada en una pared y forma un ángulo de 60° con el suelo. ¿A qué distancia de la pared está el pie de la escalera? (cos 60° = 0,5)",
+    opciones: ["3 m", "5,2 m", "6 m", "12 m"], correcta: 0,
+    explicacion: "La distancia al pie es el cateto adyacente: d = 6 × cos 60° = 6 × 0,5 = 3 m." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "interpretacion",
+    enunciado: "Un ángulo θ en posición normal cumple que sen θ > 0 y cos θ < 0. ¿En qué cuadrante está su lado terminal?",
+    opciones: ["Segundo cuadrante", "Primer cuadrante", "Tercer cuadrante", "Cuarto cuadrante"], correcta: 0,
+    explicacion: "El seno se relaciona con y (positivo) y el coseno con x (negativo). x < 0 y y > 0 ocurre en el II cuadrante." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "Si θ es un ángulo agudo y sen θ = 0,6, ¿cuál es el valor de cos θ?",
+    opciones: ["0,8", "0,4", "0,6", "1,6"], correcta: 0,
+    explicacion: "sen²θ + cos²θ = 1 → cos²θ = 1 − 0,36 = 0,64 → cos θ = 0,8 (positivo por ser agudo)." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "argumentacion",
+    enunciado: "Un estudiante afirma que existe un ángulo θ tal que sen θ = 0,8 y cos θ = 0,8. Esta afirmación es:",
+    opciones: [
+      "falsa, porque 0,8² + 0,8² = 1,28 y debería ser igual a 1.",
+      "verdadera, porque seno y coseno pueden tomar cualquier valor entre −1 y 1.",
+      "verdadera, porque en 45° el seno y el coseno son iguales.",
+      "falsa, porque el seno y el coseno nunca pueden ser iguales."
+    ], correcta: 0,
+    explicacion: "Para todo ángulo se cumple sen²θ + cos²θ = 1. Aunque en 45° son iguales, valen √2/2 ≈ 0,707, no 0,8." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "En un triángulo ABC, el ángulo A mide 30°, el ángulo B mide 45° y el lado a (opuesto a A) mide 10 cm. Según la ley del seno, ¿cuánto mide el lado b?",
+    opciones: ["10√2 cm", "5√2 cm", "20 cm", "5 cm"], correcta: 0,
+    explicacion: "a / sen A = b / sen B → b = 10 × sen 45° / sen 30° = 10 × (√2/2) / (1/2) = 10√2 cm." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "formulacion",
+    enunciado: "Dos lados de un triángulo miden 5 cm y 8 cm, y el ángulo entre ellos mide 60°. Según la ley del coseno, ¿cuánto mide el tercer lado? (cos 60° = 0,5)",
+    opciones: ["7 cm", "√89 cm", "13 cm", "3 cm"], correcta: 0,
+    explicacion: "c² = 5² + 8² − 2(5)(8)cos 60° = 25 + 64 − 40 = 49 → c = 7 cm." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "interpretacion",
+    enunciado: "¿Cuáles son la amplitud y el periodo de la función y = 3 sen x?",
+    opciones: ["Amplitud 3 y periodo 2π", "Amplitud 1 y periodo 3π", "Amplitud 3 y periodo π", "Amplitud 6 y periodo 2π"], correcta: 0,
+    explicacion: "En y = A sen(Bx), la amplitud es |A| = 3 y el periodo es 2π/|B| = 2π/1 = 2π." },
+
+  { area: "matematicas", tema: "trigonometria", competencia: "argumentacion",
+    enunciado: "Desde lo alto de un faro de 30 m se observa un barco con un ángulo de depresión de 30°. Para hallar la distancia horizontal d entre el faro y el barco, la relación adecuada es:",
+    opciones: [
+      "tan 30° = 30/d, porque relaciona el cateto opuesto (altura) con el adyacente (distancia).",
+      "sen 30° = 30/d, porque relaciona la altura con la distancia horizontal.",
+      "cos 30° = 30/d, porque el coseno se usa con ángulos de depresión.",
+      "tan 30° = d/30, porque la distancia es el cateto opuesto al ángulo."
+    ], correcta: 0,
+    explicacion: "El ángulo de depresión es igual al de elevación desde el barco. Con respecto a ese ángulo, la altura (30 m) es el cateto opuesto y d el adyacente: tan 30° = 30/d → d = 30√3 ≈ 52 m." },
+
+  /* ======== GEOMETRÍA ANALÍTICA (8) ======== */
+  { area: "matematicas", tema: "analitica", competencia: "formulacion",
+    enunciado: "¿Cuál es la distancia entre los puntos A(1, 2) y B(4, 6)?",
+    opciones: ["5", "7", "25", "√7"], correcta: 0,
+    explicacion: "d = √((4 − 1)² + (6 − 2)²) = √(9 + 16) = √25 = 5." },
+
+  { area: "matematicas", tema: "analitica", competencia: "formulacion",
+    enunciado: "¿Cuál es el punto medio del segmento que une P(−2, 4) y Q(6, −2)?",
+    opciones: ["(2, 1)", "(4, 2)", "(8, −6)", "(−4, 3)"], correcta: 0,
+    explicacion: "M = ((−2 + 6)/2, (4 + (−2))/2) = (4/2, 2/2) = (2, 1)." },
+
+  { area: "matematicas", tema: "analitica", competencia: "formulacion",
+    enunciado: "¿Cuál es la ecuación de la recta con pendiente 2 que corta el eje y en −3?",
+    opciones: ["y = 2x − 3", "y = −3x + 2", "y = 2x + 3", "y = −2x − 3"], correcta: 0,
+    explicacion: "Forma pendiente-intercepto: y = mx + b, con m = 2 y b = −3." },
+
+  { area: "matematicas", tema: "analitica", competencia: "interpretacion",
+    enunciado: "Respecto a la recta y = −3x + 4, es correcto afirmar que:",
+    opciones: [
+      "es decreciente y corta el eje y en el punto (0, 4).",
+      "es creciente y corta el eje y en el punto (0, 4).",
+      "es decreciente y corta el eje y en el punto (0, −3).",
+      "es creciente y corta el eje x en el punto (4, 0)."
+    ], correcta: 0,
+    explicacion: "La pendiente m = −3 es negativa, así que la recta decrece. El intercepto con el eje y es b = 4." },
+
+  { area: "matematicas", tema: "analitica", competencia: "argumentacion",
+    enunciado: "Las rectas y = 2x + 1 y y = −½x + 3 son perpendiculares porque:",
+    opciones: [
+      "el producto de sus pendientes es −1.",
+      "sus pendientes son iguales.",
+      "sus interceptos con el eje y son distintos.",
+      "la suma de sus pendientes es 0."
+    ], correcta: 0,
+    explicacion: "Dos rectas (no verticales) son perpendiculares si m₁ × m₂ = −1: 2 × (−½) = −1. Si las pendientes fueran iguales, serían paralelas." },
+
+  { area: "matematicas", tema: "analitica", competencia: "formulacion",
+    enunciado: "¿Cuál es la ecuación de la circunferencia con centro en (2, −1) y radio 3?",
+    opciones: ["(x − 2)² + (y + 1)² = 9", "(x + 2)² + (y − 1)² = 9", "(x − 2)² + (y + 1)² = 3", "(x − 2)² + (y − 1)² = 9"], correcta: 0,
+    explicacion: "Forma (x − h)² + (y − k)² = r², con h = 2, k = −1 y r² = 9." },
+
+  { area: "matematicas", tema: "analitica", competencia: "interpretacion",
+    enunciado: "¿Cuáles son el centro y el radio de la circunferencia (x + 3)² + (y − 5)² = 16?",
+    opciones: ["Centro (−3, 5) y radio 4", "Centro (3, −5) y radio 4", "Centro (−3, 5) y radio 16", "Centro (3, 5) y radio 8"], correcta: 0,
+    explicacion: "x + 3 = x − (−3) → h = −3; y − 5 → k = 5. r² = 16 → r = 4." },
+
+  { area: "matematicas", tema: "analitica", competencia: "formulacion",
+    enunciado: "¿Cuál es la pendiente de la recta que pasa por los puntos (2, 5) y (6, −3)?",
+    opciones: ["−2", "2", "−1/2", "1/2"], correcta: 0,
+    explicacion: "m = (y₂ − y₁)/(x₂ − x₁) = (−3 − 5)/(6 − 2) = −8/4 = −2." },
+
+  /* ======== ESTADÍSTICA Y PROBABILIDAD (8) ======== */
+  { area: "matematicas", tema: "estadistica", competencia: "interpretacion",
+    enunciado: "Las notas de un estudiante en matemáticas fueron: 3,0 – 4,5 – 3,5 – 4,0 – 3,0. ¿Cuál es la mediana?",
+    opciones: ["3,5", "3,6", "3,0", "4,0"], correcta: 0,
+    explicacion: "Ordenadas: 3,0 – 3,0 – 3,5 – 4,0 – 4,5. El dato central es 3,5. (3,6 es la media y 3,0 la moda)." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "formulacion",
+    enunciado: `La tabla muestra el número de hermanos de 20 estudiantes:
+      <table class="tabla"><thead><tr><th>Hermanos</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody><tr><td>Estudiantes</td><td>4</td><td>10</td><td>5</td><td>1</td></tr></tbody></table>
+      ¿Cuál es el promedio de hermanos por estudiante?`,
+    opciones: ["1,15", "1,5", "1", "5"], correcta: 0,
+    explicacion: "Media = (0·4 + 1·10 + 2·5 + 3·1) / 20 = (0 + 10 + 10 + 3) / 20 = 23/20 = 1,15." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "formulacion",
+    enunciado: "Se lanzan dos dados de seis caras. ¿Cuál es la probabilidad de que la suma sea 7?",
+    opciones: ["1/6", "7/36", "1/12", "1/2"], correcta: 0,
+    explicacion: "Hay 36 resultados posibles y 6 suman 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). P = 6/36 = 1/6." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "formulacion",
+    enunciado: "Laura tiene 3 camisas y 4 pantalones. ¿De cuántas formas distintas puede vestirse con una camisa y un pantalón?",
+    opciones: ["12", "7", "4", "24"], correcta: 0,
+    explicacion: "Principio de multiplicación: 3 × 4 = 12 combinaciones." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "formulacion",
+    enunciado: "De 5 candidatos se va a elegir un presidente y un vicepresidente del consejo estudiantil (no pueden ser la misma persona). ¿Cuántas formas hay de hacerlo?",
+    opciones: ["20", "10", "25", "9"], correcta: 0,
+    explicacion: "Importa el orden (cargos distintos): 5 opciones para presidente × 4 para vicepresidente = 20." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "interpretacion",
+    enunciado: "En una encuesta a 200 estudiantes, un gráfico circular muestra que el 35 % prefiere el fútbol. ¿Cuántos estudiantes prefieren el fútbol?",
+    opciones: ["70", "35", "135", "57"], correcta: 0,
+    explicacion: "35 % de 200 = 0,35 × 200 = 70 estudiantes." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "argumentacion",
+    enunciado: "Una moneda normal se lanzó 5 veces y siempre salió cara. Pedro afirma que en el sexto lanzamiento «seguro sale sello». Su afirmación es:",
+    opciones: [
+      "incorrecta, porque cada lanzamiento es independiente y la probabilidad de sello sigue siendo 1/2.",
+      "correcta, porque después de muchas caras debe salir sello.",
+      "correcta, porque la probabilidad de sello ahora es 5/6.",
+      "incorrecta, porque ahora es más probable que salga cara."
+    ], correcta: 0,
+    explicacion: "La moneda no tiene memoria: los resultados anteriores no cambian la probabilidad del siguiente lanzamiento (1/2)." },
+
+  { area: "matematicas", tema: "estadistica", competencia: "argumentacion",
+    enunciado: "En una empresa, 9 empleados ganan $1.500.000 cada uno y el gerente gana $20.000.000. ¿Qué medida representa mejor el salario típico de un trabajador?",
+    opciones: [
+      "La mediana ($1.500.000), porque no se ve afectada por el salario del gerente.",
+      "La media ($3.350.000), porque tiene en cuenta todos los salarios.",
+      "La media ($20.000.000), porque es el valor más alto.",
+      "El rango ($18.500.000), porque mide la diferencia de salarios."
+    ], correcta: 0,
+    explicacion: "La media = (9 × 1,5 M + 20 M)/10 = 3,35 M, inflada por un valor extremo. La mediana (1,5 M) refleja mejor lo que gana la mayoría." }
+];
+
+/* Recomendaciones generales por nivel (índice 0 = nivel 1) */
+const RECOMENDACIONES = {
+  matematicas: [
+    ["Dedique al menos 30 minutos diarios a ejercicios básicos: operaciones con fracciones, porcentajes y ecuaciones de primer grado.", "Trabaje con un compañero o docente los temas marcados como «Refuerzo urgente».", "Escriba siempre los datos del problema y lo que se pide antes de calcular."],
+    ["Organice un cronograma semanal con un tema distinto cada día, empezando por los de menor puntaje.", "Haga un formulario propio (áreas, Pitágoras, razones trigonométricas, pendiente) y repáselo antes de practicar.", "Verifique cada respuesta reemplazando el resultado en el problema original."],
+    ["Practique con problemas en contexto (situaciones reales) y no solo ejercicios mecánicos.", "Refuerce los temas con menos del 60 % de aciertos y justifique por escrito cada procedimiento.", "Resuelva simulacros cronometrados para mejorar la velocidad (unos 2 minutos por pregunta)."],
+    ["¡Excelente desempeño! Profundice con problemas de mayor complejidad o de olimpiadas matemáticas.", "Practique argumentar por qué un procedimiento es correcto o incorrecto y explíquelo a sus compañeros.", "Apoye a compañeros como monitor: enseñar consolida lo aprendido."]
+  ]
+};
+
+</script>
+  <script>
+/* =========================================================
+   LÓGICA DEL SIMULACRO (no necesita modificarse)
+   ========================================================= */
+(() => {
+  "use strict";
+
+  const $ = (s) => document.querySelector(s);
+  const CLAVE = "simulacroSaber_v2";
+  const LETRAS = "ABCDEFGH";
+  const HAY_TEMAS = typeof TEMAS !== "undefined" && Object.keys(TEMAS).length > 0;
+  const COLORES_TEMA = ["#1f77b4", "#e8590c", "#2f9e44", "#c2255c", "#7048e8", "#0c8599", "#a61e4d", "#5c940d", "#d9480f", "#364fc7"];
+  const colorTema = {};
+  if (HAY_TEMAS) Object.keys(TEMAS).forEach((t, i) => (colorTema[t] = TEMAS[t].color || COLORES_TEMA[i % COLORES_TEMA.length]));
+
+  let estado = null;
+  let intervalo = null;
+
+  /* ---------- utilidades ---------- */
+  const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(estado));
+  const cargar = () => { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch { return null; } };
+  const borrar = () => localStorage.removeItem(CLAVE);
+
+  const P = (i) => PREGUNTAS[estado.ids[i]];          // pregunta en la posición i del intento
+  const total = () => estado.ids.length;
+  const restanteMs = () => estado.minutos * 60000 - (Date.now() - estado.inicio);
+  const respondidas = () => estado.respuestas.filter((r) => r !== null).length;
+  const etiqueta = (p) => (HAY_TEMAS && p.tema ? TEMAS[p.tema].nombre : AREAS[p.area].nombre);
+  const color = (p) => (HAY_TEMAS && p.tema ? colorTema[p.tema] : AREAS[p.area].color);
+  const idsDeTema = (t) => PREGUNTAS.map((_, i) => i).filter((i) => !t || PREGUNTAS[i].tema === t);
+  const minutosPara = (n) => Math.max(5, Math.round(n * (CONFIG.MINUTOS_POR_PREGUNTA || 2)));
+
+  function mostrar(id) {
+    document.querySelectorAll(".pantalla").forEach((p) => (p.hidden = p.id !== id));
+    $("#reloj").hidden = id !== "p-prueba";
+    window.scrollTo(0, 0);
+  }
+
+  function barajar(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function el(tag, attrs = {}, html) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "text") e.textContent = v;
+      else if (k === "style") e.style.cssText = v;
+      else e.setAttribute(k, v);
+    }
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  /* ---------- pantalla de inicio ---------- */
+  function actualizarInstrucciones() {
+    const n = idsDeTema($("#sel-tema").value).length;
+    $("#ins-n").textContent = n;
+    $("#ins-t").textContent = minutosPara(n);
+  }
+
+  function prepararInicio() {
+    document.title = CONFIG.TITULO;
+    $("#titulo-app").textContent = CONFIG.TITULO;
+    $("#h-titulo").textContent = CONFIG.TITULO;
+    $("#h-sub").textContent = CONFIG.SUBTITULO || "";
+    const form = $("#form-datos");
+    if (CONFIG.INSTITUCION_POR_DEFECTO && !form.institucion.value) form.institucion.value = CONFIG.INSTITUCION_POR_DEFECTO;
+
+    // Chips (temas o áreas) y selector de tema
+    const chips = $("#chips-areas");
+    chips.innerHTML = "";
+    const sel = $("#sel-tema");
+    sel.innerHTML = "";
+    if (HAY_TEMAS) {
+      sel.appendChild(el("option", { value: "", text: `Prueba completa — todos los temas (${PREGUNTAS.length} preguntas)` }));
+      for (const [k, t] of Object.entries(TEMAS)) {
+        const n = idsDeTema(k).length;
+        if (!n) continue;
+        chips.appendChild(el("span", { class: "chip", style: `background:${colorTema[k]}`, text: `${t.nombre} · ${n}` }));
+        sel.appendChild(el("option", { value: k, text: `Solo ${t.nombre} (${n} preguntas)` }));
+      }
+    } else {
+      for (const [k, a] of Object.entries(AREAS)) {
+        const n = PREGUNTAS.filter((p) => p.area === k).length;
+        chips.appendChild(el("span", { class: "chip", style: `background:${a.color}`, text: `${a.nombre} · ${n}` }));
+      }
+    }
+    $("#lbl-tema").hidden = !(HAY_TEMAS && CONFIG.PERMITIR_ELEGIR_TEMA);
+    actualizarInstrucciones();
+
+    const previo = cargar();
+    const caja = $("#reanudar");
+    if (previo && previo.estudiante) {
+      caja.hidden = false;
+      const terminado = !!previo.fin;
+      $("#btn-reanudar").hidden = terminado;
+      $("#btn-ver-res").hidden = !terminado;
+      caja.querySelector("p").textContent = terminado
+        ? `Hay resultados guardados de ${previo.estudiante.nombre}.`
+        : `${previo.estudiante.nombre}, tienes un intento sin terminar (${previo.respuestas.filter((r) => r !== null).length}/${previo.ids.length} respondidas).`;
+    } else {
+      caja.hidden = true;
+    }
+    mostrar("p-inicio");
+  }
+
+  function iniciar(datos, tema) {
+    const ids = idsDeTema(tema);
+    estado = {
+      estudiante: datos,
+      tema: tema || "",
+      ids,
+      minutos: minutosPara(ids.length),
+      inicio: Date.now(),
+      fin: null,
+      actual: 0,
+      orden: ids.map((id) => {
+        const idx = PREGUNTAS[id].opciones.map((_, i) => i);
+        return CONFIG.MEZCLAR_OPCIONES ? barajar(idx) : idx;
+      }),
+      respuestas: Array(ids.length).fill(null),
+      marcadas: Array(ids.length).fill(false),
+      enviado: false
+    };
+    guardar();
+    abrirPrueba();
+  }
+
+  /* ---------- prueba ---------- */
+  function abrirPrueba() {
+    if (restanteMs() <= 0) return finalizar();
+    mostrar("p-prueba");
+    construirMapa();
+    pintarPregunta();
+    tic();
+    clearInterval(intervalo);
+    intervalo = setInterval(tic, 1000);
+  }
+
+  function tic() {
+    const ms = restanteMs();
+    if (ms <= 0) {
+      clearInterval(intervalo);
+      alert("⏰ Se terminó el tiempo. Tu prueba se entregará automáticamente.");
+      return finalizar();
+    }
+    const s = Math.ceil(ms / 1000);
+    const hh = Math.floor(s / 3600);
+    const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    $("#reloj-txt").textContent = hh ? `${hh}:${mm}:${ss}` : `${mm}:${ss}`;
+    $("#reloj").classList.toggle("alerta", s <= 300);
+  }
+
+  function construirMapa() {
+    const mapa = $("#mapa");
+    mapa.innerHTML = "";
+    for (let i = 0; i < total(); i++) {
+      const p = P(i);
+      const b = el("button", {
+        type: "button",
+        style: `--c:${color(p)}`,
+        title: `${etiqueta(p)} · pregunta ${i + 1}`,
+        "aria-label": `Ir a la pregunta ${i + 1}`
+      });
+      b.textContent = i + 1;
+      b.addEventListener("click", () => irA(i));
+      mapa.appendChild(b);
+    }
+  }
+
+  function actualizarMapa() {
+    const botones = $("#mapa").children;
+    for (let i = 0; i < total(); i++) {
+      const b = botones[i];
+      b.classList.toggle("resp", estado.respuestas[i] !== null && !estado.marcadas[i]);
+      b.classList.toggle("marc", estado.marcadas[i]);
+      b.classList.toggle("actual", i === estado.actual);
+    }
+    const r = respondidas();
+    $("#contador").textContent = `${r} de ${total()} respondidas`;
+    $("#progreso-barra").style.width = `${(r / total()) * 100}%`;
+  }
+
+  function pintarPregunta() {
+    const i = estado.actual;
+    const p = P(i);
+
+    const et = $("#q-area");
+    et.textContent = etiqueta(p);
+    et.style.background = color(p);
+    $("#q-num").textContent = `Pregunta ${i + 1} de ${total()}`;
+
+    const ctx = $("#q-contexto");
+    if (p.contexto && typeof CONTEXTOS !== "undefined" && CONTEXTOS[p.contexto]) {
+      ctx.innerHTML = CONTEXTOS[p.contexto];
+      ctx.style.borderLeftColor = color(p);
+      ctx.hidden = false;
+    } else {
+      ctx.hidden = true;
+      ctx.innerHTML = "";
+    }
+
+    $("#q-enunciado").innerHTML = p.enunciado;
+
+    const cont = $("#q-opciones");
+    cont.innerHTML = "";
+    estado.orden[i].forEach((orig, pos) => {
+      const sel = estado.respuestas[i] === orig;
+      const b = el("button", {
+        type: "button",
+        class: "opcion" + (sel ? " sel" : ""),
+        role: "radio",
+        "aria-checked": String(sel)
+      }, `<span class="letra">${LETRAS[pos]}</span><span>${p.opciones[orig]}</span>`);
+      b.addEventListener("click", () => {
+        estado.respuestas[i] = estado.respuestas[i] === orig ? null : orig;
+        guardar();
+        pintarPregunta();
+      });
+      cont.appendChild(b);
+    });
+
+    $("#btn-ant").disabled = i === 0;
+    $("#btn-sig").textContent = i === total() - 1 ? "Ir a finalizar ✓" : "Siguiente →";
+    const marc = $("#btn-marcar");
+    marc.setAttribute("aria-pressed", String(estado.marcadas[i]));
+    marc.textContent = estado.marcadas[i] ? "⚑ Marcada" : "⚑ Marcar";
+
+    actualizarMapa();
+  }
+
+  function irA(i) {
+    estado.actual = Math.max(0, Math.min(total() - 1, i));
+    guardar();
+    pintarPregunta();
+    if (window.innerWidth < 860) $(".pregunta").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function pedirFinalizar() {
+    const sin = total() - respondidas();
+    const marcadas = estado.marcadas.filter(Boolean).length;
+    let msg = "¿Deseas finalizar y entregar la prueba?";
+    if (sin > 0) msg = `Tienes ${sin} pregunta(s) sin responder.\n` + msg;
+    if (marcadas > 0) msg = `Tienes ${marcadas} pregunta(s) marcadas para revisar.\n` + msg;
+    if (confirm(msg)) finalizar();
+  }
+
+  function finalizar() {
+    clearInterval(intervalo);
+    if (!estado.fin) estado.fin = Math.min(Date.now(), estado.inicio + estado.minutos * 60000);
+    guardar();
+    mostrarResultados();
+  }
+
+  /* ---------- cálculo de resultados ---------- */
+  const nivelDe = (area, puntaje) => 1 + AREAS[area].cortes.filter((c) => puntaje > c).length; // 1..4
+
+  function estadoTema(pct) {
+    if (pct >= 80) return { n: 4, txt: "Dominado" };
+    if (pct >= 60) return { n: 3, txt: "Bien" };
+    if (pct >= 40) return { n: 2, txt: "Por reforzar" };
+    return { n: 1, txt: "Refuerzo urgente" };
+  }
+
+  function calcular() {
+    const porArea = {}, porTema = {};
+    estado.ids.forEach((id, i) => {
+      const p = PREGUNTAS[id];
+      const ok = estado.respuestas[i] === p.correcta;
+      const a = (porArea[p.area] ||= { total: 0, correctas: 0, competencias: {} });
+      a.total++; if (ok) a.correctas++;
+      const c = (a.competencias[p.competencia] ||= { total: 0, correctas: 0 });
+      c.total++; if (ok) c.correctas++;
+      if (HAY_TEMAS && p.tema) {
+        const t = (porTema[p.tema] ||= { total: 0, correctas: 0 });
+        t.total++; if (ok) t.correctas++;
+      }
+    });
+
+    let suma = 0, pesos = 0, correctas = 0;
+    for (const [k, a] of Object.entries(porArea)) {
+      a.puntaje = Math.round((a.correctas / a.total) * 100);
+      a.nivel = nivelDe(k, a.puntaje);
+      suma += a.puntaje * AREAS[k].peso;
+      pesos += AREAS[k].peso;
+      correctas += a.correctas;
+    }
+    for (const t of Object.values(porTema)) t.pct = Math.round((t.correctas / t.total) * 100);
+
+    const unaArea = Object.keys(porArea).length === 1;
+    const global = unaArea
+      ? { valor: Object.values(porArea)[0].puntaje, max: 100 }
+      : { valor: Math.round((suma / pesos) * 5), max: 500 };
+    return { porArea, porTema, global, correctas, unaArea };
+  }
+
+  function textoGlobal(pct) {
+    if (pct >= 80) return "🏆 Desempeño sobresaliente";
+    if (pct >= 66) return "🌟 Muy buen desempeño";
+    if (pct >= 52) return "👍 Desempeño aceptable";
+    if (pct >= 40) return "📈 Desempeño básico: ¡puedes mejorar!";
+    return "🚀 Necesitas reforzar: ¡tienes mucho potencial!";
+  }
+
+  function filaBarra(nombre, detalle, pct, colorBarra, claseNivel, textoNivel) {
+    const fila = el("div", { class: "area-fila" });
+    const nom = el("div", { class: "area-nombre" });
+    nom.textContent = nombre;
+    nom.appendChild(el("small", { text: detalle }));
+    const fondo = el("div", { class: "barra-fondo" });
+    const val = el("div", { class: "barra-valor", style: `background:${colorBarra}` });
+    fondo.appendChild(val);
+    fondo.appendChild(el("span", { class: "barra-num", text: `${pct}%` }));
+    fila.append(nom, fondo, el("span", { class: `nivel n${claseNivel}`, text: textoNivel }));
+    requestAnimationFrame(() => requestAnimationFrame(() => (val.style.width = `${pct}%`)));
+    return fila;
+  }
+
+  /* ---------- pantalla de resultados ---------- */
+  function mostrarResultados() {
+    const R = calcular();
+    const est = estado.estudiante;
+    mostrar("p-resultados");
+
+    $("#r-nombre").textContent = est.nombre;
+    const minutos = Math.max(1, Math.round((estado.fin - estado.inicio) / 60000));
+    const fecha = new Date(estado.fin).toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" });
+    const prueba = estado.tema ? `Tema: ${TEMAS[estado.tema].nombre}` : "Prueba completa";
+    $("#r-meta").textContent = [
+      est.grupo && `Grupo ${est.grupo}`, est.institucion, prueba, fecha,
+      `${minutos} min`, `${R.correctas}/${total()} correctas`
+    ].filter(Boolean).join(" · ");
+
+    $("#r-global").textContent = R.global.valor;
+    $("#r-global-max").textContent = `/${R.global.max}`;
+    const pctGlobal = (R.global.valor / R.global.max) * 100;
+    let txt = textoGlobal(pctGlobal);
+    if (R.unaArea) {
+      const [k, a] = Object.entries(R.porArea)[0];
+      txt += ` · ${AREAS[k].niveles[a.nivel - 1]}`;
+    }
+    $("#r-global-txt").textContent = txt;
+
+    // Barras por área (solo si hay varias áreas)
+    $("#r-areas-wrap").hidden = R.unaArea;
+    const contA = $("#r-areas");
+    contA.innerHTML = "";
+    for (const [k, a] of Object.entries(R.porArea)) {
+      contA.appendChild(filaBarra(AREAS[k].nombre, `${a.correctas} de ${a.total} correctas`, a.puntaje,
+        AREAS[k].color, a.nivel, AREAS[k].niveles[a.nivel - 1]));
+    }
+
+    // Barras por tema
+    const temasOrden = Object.entries(R.porTema).sort((x, y) => x[1].pct - y[1].pct);
+    $("#r-temas-wrap").hidden = temasOrden.length === 0;
+    const contT = $("#r-temas");
+    contT.innerHTML = "";
+    temasOrden.forEach(([t, v]) => {
+      const e = estadoTema(v.pct);
+      contT.appendChild(filaBarra(TEMAS[t].nombre, `${v.correctas} de ${v.total} correctas`, v.pct, colorTema[t], e.n, e.txt));
+    });
+
+    // Fortalezas y debilidades (temas + competencias)
+    const items = [];
+    temasOrden.forEach(([t, v]) => items.push({ nombre: TEMAS[t].nombre, tipo: "Tema", ...v }));
+    for (const [k, a] of Object.entries(R.porArea)) {
+      for (const [c, v] of Object.entries(a.competencias)) {
+        items.push({ nombre: AREAS[k].competencias[c].nombre, tipo: "Competencia", pct: Math.round((v.correctas / v.total) * 100), ...v });
+      }
+    }
+    const fuertes = items.filter((c) => c.pct >= 70).sort((x, y) => y.pct - x.pct);
+    const debiles = items.filter((c) => c.pct < 60).sort((x, y) => x.pct - y.pct);
+    const pintarLista = (ul, arr, vacio) => {
+      ul.innerHTML = "";
+      if (!arr.length) return ul.appendChild(el("li", { text: vacio }));
+      arr.forEach((c) => {
+        const li = el("li");
+        li.appendChild(el("strong", { text: c.nombre }));
+        li.appendChild(el("span", { class: "pct", text: ` — ${c.tipo} (${c.correctas}/${c.total}, ${c.pct}%)` }));
+        ul.appendChild(li);
+      });
+    };
+    pintarLista($("#r-fortalezas"), fuertes, "Aún no hay temas o competencias con 70 % o más de aciertos. ¡Sigue practicando!");
+    pintarLista($("#r-debilidades"), debiles, "¡Muy bien! No tienes temas ni competencias por debajo del 60 %.");
+
+    // Plan de refuerzo
+    const recs = $("#r-recs");
+    recs.innerHTML = "";
+    const areasOrden = Object.entries(R.porArea).sort((x, y) => x[1].puntaje - y[1].puntaje);
+    areasOrden.forEach(([k, a], idx) => {
+      const A = AREAS[k];
+      const caja = el("div", { class: "rec-area", style: `--c:${A.color}` });
+      const h = el("h3");
+      h.appendChild(document.createTextNode(`${A.nombre} · ${A.niveles[a.nivel - 1]}`));
+      if (!R.unaArea && idx < 2 && a.nivel <= 2) h.appendChild(el("span", { class: "prioridad", text: "PRIORIDAD" }));
+      caja.appendChild(h);
+      const ul = el("ul");
+      (RECOMENDACIONES[k] || [])[a.nivel - 1]?.forEach((t) => ul.appendChild(el("li", { text: t })));
+      caja.appendChild(ul);
+
+      // Temas a reforzar, del más débil al más fuerte
+      const debilesTema = temasOrden.filter(([t, v]) => v.pct < 60 && PREGUNTAS.some((p) => p.tema === t && p.area === k));
+      if (debilesTema.length) {
+        caja.appendChild(el("h4", { class: "subtitulo-rec", text: "Temas para reforzar (en orden de prioridad)" }));
+        debilesTema.forEach(([t, v], j) => {
+          const T = TEMAS[t];
+          const box = el("div", { class: "tema-rec" });
+          const ht = el("h4");
+          ht.appendChild(document.createTextNode(`${j + 1}. ${T.nombre} — ${v.pct}%`));
+          if (v.pct < 40) ht.appendChild(el("span", { class: "prioridad", text: "URGENTE" }));
+          box.appendChild(ht);
+          box.appendChild(el("p", { text: T.consejo }));
+          if (T.practica?.length) {
+            const ulp = el("ul");
+            T.practica.forEach((x) => ulp.appendChild(el("li", { text: x })));
+            box.appendChild(ulp);
+          }
+          caja.appendChild(box);
+        });
+      } else if (temasOrden.length) {
+        caja.appendChild(el("p", { class: "tip", text: "🎉 No tienes temas por debajo del 60 %. Mantén la práctica con problemas de mayor complejidad." }));
+      }
+
+      // Consejos por competencia
+      for (const [c, v] of Object.entries(a.competencias)) {
+        if (v.correctas / v.total < 0.6) {
+          const tip = el("p", { class: "tip" });
+          tip.appendChild(el("strong", { text: `Refuerza la competencia «${A.competencias[c].nombre}»: ` }));
+          tip.appendChild(document.createTextNode(A.competencias[c].consejo));
+          caja.appendChild(tip);
+        }
+      }
+      recs.appendChild(caja);
+    });
+
+    // Revisión de respuestas
+    $("#r-revision-wrap").hidden = !CONFIG.MOSTRAR_REVISION;
+    if (CONFIG.MOSTRAR_REVISION) pintarRevision();
+
+    enviarResultados(R, minutos);
+  }
+
+  function pintarRevision() {
+    const rev = $("#r-revision");
+    rev.innerHTML = "";
+    for (let i = 0; i < total(); i++) {
+      const p = P(i);
+      const r = estado.respuestas[i];
+      const ok = r === p.correcta;
+      const letraDe = (orig) => LETRAS[estado.orden[i].indexOf(orig)];
+      const item = el("div", { class: "rev-item " + (ok ? "ok" : "mal") });
+      item.appendChild(el("div", { class: "rev-cab", text: `${i + 1}. ${etiqueta(p)} · ${AREAS[p.area].competencias[p.competencia].nombre}` }));
+      item.appendChild(el("div", { class: "rev-enun" }, p.enunciado));
+      const tu = el("p");
+      tu.appendChild(document.createTextNode("Tu respuesta: "));
+      tu.appendChild(r === null
+        ? el("span", { class: "txt-mal", text: "Sin responder" })
+        : el("span", { class: ok ? "txt-ok" : "txt-mal" }, `${letraDe(r)}. ${p.opciones[r]} ${ok ? "✔" : "✘"}`));
+      item.appendChild(tu);
+      if (!ok) item.appendChild(el("p", {}, `Respuesta correcta: <span class="txt-ok">${letraDe(p.correcta)}. ${p.opciones[p.correcta]}</span>`));
+      if (p.explicacion) item.appendChild(el("p", { class: "exp" }, `💡 ${p.explicacion}`));
+      rev.appendChild(item);
+    }
+  }
+
+  /* ---------- envío opcional a Google Sheets ---------- */
+  function enviarResultados(R, minutos) {
+    const nota = $("#r-envio");
+    if (!CONFIG.URL_GOOGLE_SHEETS) { nota.textContent = ""; return; }
+    if (estado.enviado) { nota.textContent = "✔ Resultados enviados al docente."; return; }
+
+    const est = estado.estudiante;
+    const fila = {
+      "Fecha": new Date(estado.fin).toISOString(),
+      "Nombre": est.nombre,
+      "Documento": est.documento,
+      "Grupo": est.grupo,
+      "Institución": est.institucion,
+      "Prueba": estado.tema ? TEMAS[estado.tema].nombre : "Completa",
+      "Minutos": minutos,
+      "Puntaje": R.global.valor,
+      "Máximo": R.global.max,
+      "Correctas": R.correctas,
+      "Total": total()
+    };
+    for (const [k, a] of Object.entries(R.porArea)) {
+      fila[`Nivel ${AREAS[k].nombre}`] = AREAS[k].niveles[a.nivel - 1];
+      if (!R.unaArea) fila[AREAS[k].nombre] = a.puntaje;
+    }
+    for (const [t, v] of Object.entries(R.porTema)) fila[`% ${TEMAS[t].nombre}`] = v.pct;
+    for (const [k, a] of Object.entries(R.porArea)) {
+      for (const [c, v] of Object.entries(a.competencias)) {
+        fila[`% ${AREAS[k].competencias[c].nombre}`] = Math.round((v.correctas / v.total) * 100);
+      }
+    }
+    fila["Respuestas (* = incorrecta)"] = estado.respuestas
+      .map((r, i) => (r === null ? "-" : LETRAS[estado.orden[i].indexOf(r)] + (r === P(i).correcta ? "" : "*")))
+      .join(" ");
+
+    nota.textContent = "Enviando resultados al docente…";
+    fetch(CONFIG.URL_GOOGLE_SHEETS, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(fila)
+    })
+      .then(() => { estado.enviado = true; guardar(); nota.textContent = "✔ Resultados enviados al docente."; })
+      .catch(() => { nota.textContent = "⚠ No se pudieron enviar los resultados (revisa tu conexión). Recarga la página para reintentar."; });
+  }
+
+  /* ---------- eventos ---------- */
+  $("#sel-tema").addEventListener("change", actualizarInstrucciones);
+
+  $("#form-datos").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const datos = {
+      nombre: f.nombre.value.trim(),
+      documento: f.documento.value.trim(),
+      grupo: f.grupo.value.trim(),
+      institucion: f.institucion.value.trim()
+    };
+    if (!datos.nombre || !datos.grupo) return;
+    const previo = cargar();
+    if (previo && !previo.fin && !confirm("Hay un intento sin terminar. ¿Deseas descartarlo y comenzar uno nuevo?")) return;
+    const tema = HAY_TEMAS && CONFIG.PERMITIR_ELEGIR_TEMA ? f.tema.value : "";
+    iniciar(datos, tema);
+  });
+
+  $("#btn-reanudar").addEventListener("click", () => { estado = cargar(); if (estado) abrirPrueba(); });
+  $("#btn-ver-res").addEventListener("click", () => { estado = cargar(); if (estado) mostrarResultados(); });
+  $("#btn-descartar").addEventListener("click", () => {
+    if (confirm("Se borrará el intento guardado en este dispositivo. ¿Continuar?")) { borrar(); prepararInicio(); }
+  });
+
+  $("#btn-ant").addEventListener("click", () => irA(estado.actual - 1));
+  $("#btn-sig").addEventListener("click", () => (estado.actual === total() - 1 ? pedirFinalizar() : irA(estado.actual + 1)));
+  $("#btn-marcar").addEventListener("click", () => {
+    estado.marcadas[estado.actual] = !estado.marcadas[estado.actual];
+    guardar();
+    pintarPregunta();
+  });
+  $("#btn-finalizar").addEventListener("click", pedirFinalizar);
+
+  $("#btn-toggle-rev").addEventListener("click", (e) => {
+    const rev = $("#r-revision");
+    rev.hidden = !rev.hidden;
+    e.target.textContent = rev.hidden ? "Mostrar" : "Ocultar";
+  });
+  $("#btn-imprimir").addEventListener("click", () => window.print());
+  $("#btn-nuevo").addEventListener("click", () => {
+    if (confirm("Se borrarán estos resultados de este dispositivo. ¿Comenzar un nuevo intento?")) {
+      borrar();
+      estado = null;
+      $("#form-datos").reset();
+      prepararInicio();
+    }
+  });
+
+  // Atajos de teclado durante la prueba: A-D para responder, flechas para navegar
+  document.addEventListener("keydown", (e) => {
+    if ($("#p-prueba").hidden || ["INPUT", "SELECT"].includes(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight") irA(estado.actual + 1);
+    else if (e.key === "ArrowLeft") irA(estado.actual - 1);
+    else {
+      const pos = LETRAS.indexOf(e.key.toUpperCase());
+      const botones = $("#q-opciones").children;
+      if (pos >= 0 && pos < botones.length) botones[pos].click();
+    }
+  });
+
+  prepararInicio();
+})();
+
+</script>
+</body>
+</html>
